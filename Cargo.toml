@@ -1,0 +1,30 @@
+[package]
+name = "RequestsSystem"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Веб-фреймворк
+axum = "0.8"
+# Асинхронный runtime
+tokio = { version = "1", features = ["full"] }
+# Сериализация/десериализация
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Генерация UUID
+uuid = { version = "1", features = ["v4", "serde"] }
+# Структурированное логирование
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# Middleware-утилиты: перехват паник
+tower-http = { version = "0.6", features = ["catch-panic"] }
+# Ядро middleware-композиции
+tower = "0.5"
+# HTTP-типы (StatusCode и т.д.)
+http = "1"
+# Работа с датами (для валидации года)
+chrono = "0.4"
+
+[dev-dependencies]
+# HTTP-клиент для интеграционных тестов (аналог requests в Python)
+reqwest = { version = "0.12", features = ["json"] }
