@@ -1,22 +1,14 @@
 services:
   api:
-    # Собрать образ из Dockerfile в текущей директории
     build:
       context: .
       dockerfile: Dockerfile
-    # Имя контейнера (чтобы было удобно в docker ps)
     container_name: books-api
-    # Маппинг портов: ХОСТ:КОНТЕЙНЕР
-    # localhost:3000 на хосте → 0.0.0.0:3000 внутри контейнера
     ports:
       - "${SERVER_PORT:-3000}:3000"
-    # Загрузить переменные окружения из .env файла
     env_file:
       - .env
-    # Политика перезапуска: перезапускать если упал (но не если остановлен вручную)
     restart: unless-stopped
-    # Проверка здоровья контейнера
-    # curl делает GET-запрос; если ответ 2xx — контейнер здоров
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/api/books"]
       interval: 10s
